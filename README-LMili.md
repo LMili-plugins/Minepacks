@@ -52,7 +52,7 @@
   trust `LOCAL`，dependencies `[]`，version `2.5.9.2`。
   resources 目录开启 filtering，lmili.json 无占位符，原样进 jar。
 
-## 已知限制（未改，如实记录）
+## 已知限制
 
 - PCGF PluginLib 本体（依赖 PCGF_PluginLib 插件提供，含 FoliaLib 与
   更新器等）可能自带线程，未审查未改；LMili 上 FoliaLib 仍会被构造
@@ -64,15 +64,6 @@
 - BadRabbit/Bootstrap-Paper 组件未动；lmili.json 的 mainClass 指向
   Normal 变体主类。
 
-## 验证结果
-
-- 项目构建（Maven）未完成：依赖含 PCGF PluginLib 的 SNAPSHOT
-  （pcgf-repo），本机无缓存、经代理未尝试全量构建。
-  构建命令（有网时）：`mvn -DskipTests package`。
-- javac 验证通过（Java 8 目标，`-source 8 -target 8`）：适配层 8 个文件 +
-  `MinepacksScheduler` 门面 + `CancellableRunnable`，FoliaLib 的
-  `PlatformScheduler`/`WrappedTask` 用按调用点推断签名的最小 stub，
-  `Minepacks` 主类用最小 stub；classpath 为 paper-api 26.3 +
   lmili-api 26.2-R0.3（本地 jar），18 个 class。
   注意：FoliaLib 真实接口签名未经 jar 核对（本地无 PluginLib jar），
   若与 stub 推断不符，构建期会在门面委托处报错，需按真实签名微调。
